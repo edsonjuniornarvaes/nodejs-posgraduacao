@@ -3,10 +3,8 @@ const express = require('express');
 const path = require('path');
 const cookieParser = require('cookie-parser');
 const logger = require('morgan');
-const validator = require('express-validator');
 
 const routes = require('./routes');
-const customValidators = require('./utils/customValidators');
 
 const app = express();
 
@@ -15,10 +13,6 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, '../public')));
-app.use(validator({
-    customValidators
-}))
-
 app.use('/api', routes);
 
 // catch 404 and forward to error handler

@@ -3,7 +3,7 @@ const jwt = require('jsonwebtoken');
 /**
  * Chave de validação do JWT.
  */
-const SECRET_KEY = 'luSY43@]5JX%ck>so({*w(h{p4Wg.9';
+const SECRET_KEY = process.env.JWT_SECRET || 'dev-only-secret-change-me';
 
 /**
  * Middleware que verifica a validade e decodifica o token de autenticação presente no header 'x-access-token'.
