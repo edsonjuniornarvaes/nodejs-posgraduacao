@@ -1,4 +1,7 @@
-const moment = require('moment');
+const dayjs = require('dayjs');
+const customParseFormat = require('dayjs/plugin/customParseFormat');
+
+dayjs.extend(customParseFormat);
 
 const CPF_BLACKLIST = [
     '00000000000',
@@ -44,11 +47,11 @@ function validateCPF(value) {
 };
 
 /**
- * Validadores customizados do express-validator.
+ * Validadores customizados.
  */
 module.exports = {
     isDate: function (value, format) {
-        return moment(value, format, true).isValid();
+        return dayjs(value, format, true).isValid();
     },
     isCPF: function (value) {
         return validateCPF(value);
